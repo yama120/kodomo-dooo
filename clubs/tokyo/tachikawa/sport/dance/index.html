@@ -225,7 +225,9 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
 @media(max-width:899px){
   .fside{position:fixed;left:0;right:0;bottom:0;z-index:46;max-height:86vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s cubic-bezier(.32,.72,0,1);display:block}
   .fside.open{transform:none}
-  .fside.mag{border-top:1px solid var(--line)}
+  /* .fside.mag（PCの罫線型）は詳細度が高く、ドロワーの背景・余白を消してしまうので同じ詳細度で戻す */
+  .fside.mag{background:var(--card);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom))}
+  body[data-skin="stadium"] .fside.mag{border-radius:var(--r) var(--r) 0 0}
   .fside .close{display:flex;justify-content:flex-end}
   .fside .close button{border:0;background:transparent;font-size:24px;line-height:1;color:var(--sub);cursor:pointer;padding:2px 6px}
 }
@@ -356,7 +358,7 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
   <div id="sr-related"><div class="seo2">
   <h3>東京都全体でダンスを探す</h3>
   <div class="row">
-    <a href="/clubs/tokyo/sport/dance/">東京都全体<small>（13）</small></a>
+    <a href="/clubs/tokyo/sport/dance/">東京都全体<small>（12）</small></a>
   </div>
 </div><div class="seo2">
   <h3>東京都の他の市区町村でダンス</h3>
@@ -371,7 +373,6 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
     <a href="/clubs/tokyo/edogawa/sport/dance/">江戸川区<small>（1）</small></a>
     <a href="/clubs/tokyo/shinjuku/sport/dance/">新宿区<small>（1）</small></a>
     <a href="/clubs/tokyo/nerima/sport/dance/">練馬区<small>（1）</small></a>
-    <a href="/clubs/tokyo/musashino/sport/dance/">武蔵野市<small>（1）</small></a>
   </div>
 </div></div>
   <div style="height:40px"></div>
@@ -401,7 +402,7 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
 </footer>
 <script src="supabase-lite.js?v=20260731"></script>
 <script src="club-card.js?v=20261004"></script>
-<script src="romaji.js?v=20260924"></script>
+<script src="romaji.js?v=20261204"></script>
 <script src="cities.js?v=20260731b"></script>
 <script src="site.js?v=20261004"></script>
 <script src="shared.js?v=20261005"></script>

@@ -62,6 +62,12 @@ const CITY = {
      承認済み128クラブを総当たりして、未登録だった5件をまとめて追加 */
   "結城市": "yuki", "仙台市": "sendai", "大和郡山市": "yamatokoriyama",
   "枚方市": "hirakata", "成田市": "narita",
+  /* 2026-12-04追記。地域ページの自動更新が毎日失敗していた（郡山市で停止）。
+     承認済み177クラブを総当たりして、未登録だった市区町村14件・種目4件をまとめて追加 */
+  "郡山市": "koriyama", "中央区": "chuo", "杵築市": "kitsuki", "深谷市": "fukaya",
+  "亀岡市": "kameoka", "うるま市": "uruma", "加賀市": "kaga", "越谷市": "koshigaya",
+  "生駒市": "ikoma", "品川区": "shinagawa", "熊谷市": "kumagaya", "射水市": "imizu",
+  "名古屋市名東区": "nagoya-meito", "羽曳野市": "habikino",
 };
 
 /* 種目。既存の sport-*.html のスラッグと合わせられるものは合わせている
@@ -81,6 +87,7 @@ const SPORT = {
   "体育": "physical-education", "ブラジリアン柔術": "bjj", "テコンドー": "taekwondo",
   "運動教室": "exercise-class", "水泳": "swimming", "レスリング": "wrestling",
   "剣道": "kendo", "柔道": "judo", "ドッジボール": "dodgeball", "キッズ運動スクール": "kids-sports", "体操": "gymnastics",
+  "空手道": "karatedo", "新体操": "rhythmic-gymnastics", "総合スポーツ": "general-sports", "合気道": "aikido",
 };
 
 /* 「南風原町、糸満市」「体操、サッカー」のように、1つの欄に複数入れているクラブがある。

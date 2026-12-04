@@ -225,7 +225,9 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
 @media(max-width:899px){
   .fside{position:fixed;left:0;right:0;bottom:0;z-index:46;max-height:86vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s cubic-bezier(.32,.72,0,1);display:block}
   .fside.open{transform:none}
-  .fside.mag{border-top:1px solid var(--line)}
+  /* .fside.mag（PCの罫線型）は詳細度が高く、ドロワーの背景・余白を消してしまうので同じ詳細度で戻す */
+  .fside.mag{background:var(--card);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom))}
+  body[data-skin="stadium"] .fside.mag{border-radius:var(--r) var(--r) 0 0}
   .fside .close{display:flex;justify-content:flex-end}
   .fside .close button{border:0;background:transparent;font-size:24px;line-height:1;color:var(--sub);cursor:pointer;padding:2px 6px}
 }
@@ -318,7 +320,7 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
     </div>
     <div id="sr-near-label" hidden><span class="t" id="sr-near-title">条件に近いクラブ</span><span class="s" id="sr-near-sub">条件を一部ゆるめて表示しています</span></div>
     <div class="news mag sr-cards">
-<a href="/club.html?id=2437a1fa-c0d0-4fb2-b4ed-751a90557694" class="club-card nc" data-id="2437a1fa-c0d0-4fb2-b4ed-751a90557694" data-name="浜松城北バレーボールスポーツ少年団" data-area="静岡県 浜松市中央区" data-pref="静岡" data-city="浜松市中央区" data-sport="バレーボール" data-mood=""><div class="nc-img"><img src="https://emkpkomrgknzrmxqbrvx.supabase.co/storage/v1/object/public/team-photos/881adfec-6743-4272-8947-b077a7e2313e/2437a1fa-c0d0-4fb2-b4ed-751a90557694-1791495986056.jpg" alt="浜松城北バレーボールスポーツ少年団" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="nc-new">新着</span><span class="nc-fav" role="button" aria-label="お気に入り"><svg viewBox="0 0 24 24"><path d="M12 20.3l-1.45-1.32C5.4 14.24 2 11.16 2 7.38 2 4.3 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.3 22 7.38c0 3.78-3.4 6.86-8.55 11.61L12 20.3z"/></svg></span></div><div class="nc-b"><div class="nc-top"><span class="sb" style="background:#FFC83F"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a18 18 0 010 18M3.4 9c5 1 11.6 4 16.2 9M3.4 15c5-1 11.6-4 16.2-9"/></svg></span><span class="sp">バレーボール</span></div><h3 class="nc-name">浜松城北バレーボールスポーツ少年団</h3><div class="nc-area"><svg class="pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.3"/></svg>静岡県 浜松市中央区</div><div class="nc-desc">小学生バレーボールを10名のJSPO公認指導者がレベルに合わせて学年毎にきめ細かく指導しています。</div><div class="nc-tags"><span>体験OK</span><span>女性指導者あり</span></div><div class="nc-foot"><span class="lk"><svg viewBox="0 0 24 24"><path d="M12 20.3l-1.45-1.32C5.4 14.24 2 11.16 2 7.38 2 4.3 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.3 22 7.38c0 3.78-3.4 6.86-8.55 11.61L12 20.3z"/></svg>0</span><span class="cm sr-cmt-btn" data-id="2437a1fa-c0d0-4fb2-b4ed-751a90557694" title="コメントを見る・書く"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg>0</span></div></div></a>
+<a href="/club.html?id=2437a1fa-c0d0-4fb2-b4ed-751a90557694" class="club-card nc" data-id="2437a1fa-c0d0-4fb2-b4ed-751a90557694" data-name="浜松城北バレーボールスポーツ少年団" data-area="静岡県 浜松市中央区" data-pref="静岡" data-city="浜松市中央区" data-sport="バレーボール" data-mood=""><div class="nc-img"><img src="https://emkpkomrgknzrmxqbrvx.supabase.co/storage/v1/object/public/team-photos/881adfec-6743-4272-8947-b077a7e2313e/2437a1fa-c0d0-4fb2-b4ed-751a90557694-1791495986056.jpg" alt="浜松城北バレーボールスポーツ少年団" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="nc-fav" role="button" aria-label="お気に入り"><svg viewBox="0 0 24 24"><path d="M12 20.3l-1.45-1.32C5.4 14.24 2 11.16 2 7.38 2 4.3 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.3 22 7.38c0 3.78-3.4 6.86-8.55 11.61L12 20.3z"/></svg></span></div><div class="nc-b"><div class="nc-top"><span class="sb" style="background:#FFC83F"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a18 18 0 010 18M3.4 9c5 1 11.6 4 16.2 9M3.4 15c5-1 11.6-4 16.2-9"/></svg></span><span class="sp">バレーボール</span></div><h3 class="nc-name">浜松城北バレーボールスポーツ少年団</h3><div class="nc-area"><svg class="pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.3"/></svg>静岡県 浜松市中央区</div><div class="nc-desc">小学生バレーボールを10名のJSPO公認指導者がレベルに合わせて学年毎にきめ細かく指導しています。</div><div class="nc-tags"><span>体験OK</span><span>女性指導者あり</span></div><div class="nc-foot"><span class="lk"><svg viewBox="0 0 24 24"><path d="M12 20.3l-1.45-1.32C5.4 14.24 2 11.16 2 7.38 2 4.3 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.3 22 7.38c0 3.78-3.4 6.86-8.55 11.61L12 20.3z"/></svg>0</span><span class="cm sr-cmt-btn" data-id="2437a1fa-c0d0-4fb2-b4ed-751a90557694" title="コメントを見る・書く"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg>0</span></div></div></a>
 
     </div>
     <div class="pager mag" id="sr-pagination"></div>
@@ -368,7 +370,7 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
   <div class="row">
     <a href="/clubs/chiba/sport/volleyball/">千葉県<small>（1）</small></a>
     <a href="/clubs/tokyo/sport/volleyball/">東京都<small>（1）</small></a>
-    <a href="/clubs/okinawa/sport/volleyball/">沖縄県<small>（1）</small></a>
+    <a href="/clubs/okinawa/sport/volleyball/">沖縄県<small>（2）</small></a>
   </div>
 </div></div>
   <div style="height:40px"></div>
@@ -398,7 +400,7 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
 </footer>
 <script src="supabase-lite.js?v=20260731"></script>
 <script src="club-card.js?v=20261004"></script>
-<script src="romaji.js?v=20260924"></script>
+<script src="romaji.js?v=20261204"></script>
 <script src="cities.js?v=20260731b"></script>
 <script src="site.js?v=20261004"></script>
 <script src="shared.js?v=20261005"></script>
