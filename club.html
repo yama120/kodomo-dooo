@@ -89,8 +89,12 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
 .photos .rail .card-v{aspect-ratio:4/3}
 /* 公式リンク：クラブ名の直下に各サービスの公式色アイコン＋名前のピル */
 .clinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.clinks a{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:900;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
-.clinks a:hover{border-color:var(--ink);transform:translateY(-1px)}
+.clinks a,.clinks .cp{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:900;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.clinks a:hover,.clinks .cp:hover{border-color:var(--ink);transform:translateY(-1px)}
+/* クラブページのURLをコピーするボタン（リンクの並びの最後） */
+.clinks .cp{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.clinks .cp i{background:var(--ink)}
+.clinks .cp i svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .clinks i{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;flex:none;color:#fff}
 .clinks i svg{width:14px;height:14px;display:block}
 .clinks .ig i{background:linear-gradient(45deg,#F9A030 0%,#E1306C 50%,#8A3AB9 100%)}
@@ -979,7 +983,15 @@ body{overflow-x:clip!important}
       if(t.line_url)  l.push(a('ln',t.line_url,'LINE'));
       if(t.twitter)   l.push(a('xx','https://x.com/'+String(t.twitter).replace(/^@/,''),'X'));
       if(t.website_url) l.push(a('web',t.website_url,'公式サイト'));
-      if(l.length){ el('cd-links').innerHTML=l.join(''); el('cd-links').hidden=false; }
+      /* このページのURLをコピー。正規URL（短いURLがあればそれ）を渡すので、チラシ・LINE・Instagramにそのまま貼れる */
+      l.push('<button type="button" class="cp" id="cd-copy-url"><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><span>URLをコピー</span></button>');
+      el('cd-links').innerHTML=l.join(''); el('cd-links').hidden=false;
+      el('cd-copy-url').addEventListener('click',function(){
+        var b=this, lb=b.querySelector('span'), c=document.querySelector('link[rel="canonical"]'), u=(c&&c.href)||location.href;
+        function done(){ lb.textContent='コピーしました'; setTimeout(function(){ lb.textContent='URLをコピー'; },1800); try{ if(window.gtag) gtag('event','club_url_copy',{team_id:t.id,team_name:t.name||''}); }catch(_){} }
+        function manual(){ prompt('このURLをコピーしてください',u); }
+        if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,manual); else manual();
+      });
     })();
     veilOff();
 
