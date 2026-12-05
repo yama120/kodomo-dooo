@@ -48,6 +48,14 @@ const cardLib = {};
 new Function("window", readFileSync(join(ROOT, "club-card.js"), "utf8"))(cardLib);
 const { card, esc } = cardLib.ChibiCard;
 
+/* クラブの正規URL。短いURL（/c/<slug>/）があればそちら（club-slugs.json が正。build-club-pages.mjs が先に走る前提） */
+const SLUGS = existsSync(join(ROOT, "club-slugs.json"))
+  ? JSON.parse(readFileSync(join(ROOT, "club-slugs.json"), "utf8")).clubs : {};
+const clubPath = (id) => {
+  const s = SLUGS[id] && SLUGS[id].slug;
+  return s && existsSync(join(ROOT, "c", s, "index.html")) ? `/c/${s}/` : `/club.html?id=${id}`;
+};
+
 const stripPref = (p) => String(p || "").replace(/[都道府県]$/, "");
 const PER_PAGE = 12;   // search.html のページングと同じ。1ページ目だけ焼き込む
 
@@ -97,7 +105,7 @@ function jsonLd({ url, crumbs, list, title }) {
       "@type": "ListItem", position: i + 1,
       item: {
         "@type": "SportsActivityLocation",
-        name: c.name, url: `${ORIGIN}/club.html?id=${c.id}`,
+        name: c.name, url: ORIGIN + clubPath(c.id),
         ...(c.photo_url ? { image: c.photo_url } : {}),
         ...(c.description ? { description: String(c.description).replace(/\s+/g, " ").trim().slice(0, 160) } : {}),
         address: {

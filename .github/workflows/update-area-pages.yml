@@ -1,4 +1,4 @@
-# 地域ページ（/clubs/…）と sitemap.xml を毎日作り直す。
+# クラブごとのページ（/c/…）・地域ページ（/clubs/…）・sitemap.xml を毎日作り直す。
 #
 # クラブを承認しても、生成し直さないと地域ページにもサイトマップにも出ない。
 # 手で流し忘れる前提で自動化する。
@@ -28,6 +28,11 @@ jobs:
         with:
           node-version: "22"
 
+      # クラブごとの短いURL（/c/<slug>/）。地域ページとサイトマップがこの結果を見るので、必ず先に走らせる。
+      # 英数字だけの名前の新規クラブにはここで名前が付き、club-slugs.json に書き足される
+      - name: クラブごとのページを生成
+        run: node build-club-pages.mjs
+
       - name: 地域ページを生成
         run: node build-area-pages.mjs
 
@@ -36,7 +41,7 @@ jobs:
 
       - name: 差分があればコミットする
         run: |
-          git add clubs sitemap.xml
+          git add clubs c club-slugs.json sitemap.xml
           if git diff --cached --quiet; then
             echo "変更なし。コミットしません。"
             exit 0

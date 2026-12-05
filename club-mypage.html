@@ -36,6 +36,13 @@
 .cm-head h1 #mp-team-single{font-size:inherit;font-weight:inherit;color:inherit}
 .cm-head h1 #mp-team-select{font-family:inherit;font-size:clamp(18px,4.6vw,24px);font-weight:900;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff;max-width:100%}
 .cm-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+/* クラブの短いURL（/c/<slug>/）。チラシ・Instagramに載せる用 */
+.cm-url{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cm-url-k{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink)}
+.cm-url-row{display:flex;gap:8px;align-items:center}
+.cm-url-v{flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--ink);overflow-wrap:anywhere;line-height:1.4}
+.cm-url-copy{flex:none;font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.cm-url-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--sub)}
 .cm-badges span{font-family:'Anton',sans-serif;font-size:10.5px;letter-spacing:.18em;padding:4px 9px;border:1px solid var(--ink);color:var(--ink);border-radius:4px}
 .cm-badges span.pub{border-color:var(--ok);color:var(--ok)}
 .cm-badges span.warn{border-color:var(--sun-deep);color:var(--sun-deep)}
@@ -285,6 +292,11 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
       <p class="sub" id="cm-sub"></p>
       <div class="cm-badges" id="cm-badges"></div>
       <div class="cm-act"><a class="pri" id="cm-view" href="#" target="_blank" rel="noopener">クラブページを見る →</a><a href="register.html?add=true">＋ クラブ・会場を追加</a></div>
+      <div class="cm-url" id="cm-url" hidden>
+        <p class="cm-url-k">クラブページのURL</p>
+        <div class="cm-url-row"><span class="cm-url-v" id="cm-url-v"></span><button type="button" class="cm-url-copy" id="cm-url-copy">コピー</button></div>
+        <p class="cm-url-note">チラシやInstagramのプロフィールに載せられます。LINEで送るとクラブ名と写真が表示されます。</p>
+      </div>
     </div>
     <div class="mp-todo" id="mp-todo" hidden></div>
 
@@ -900,6 +912,8 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
 </footer>
 <script src="supabase-lite.js?v=20260731"></script>
 <script src="shared.js?v=20261004"></script>
+<!-- クラブID→短いURLの対応表（生成物・build-club-pages.mjs）。無くても動く -->
+<script src="/c/slugs.js"></script>
 <script>
 (function(){
   if(!window.supabase) return;
@@ -2468,7 +2482,14 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
     var pl=(t.plan||'free'); var PLAN={free:'FREE','standard':'STANDARD','std':'STANDARD',pro:'PRO','pr-plus':'PRO'};
     var st=t.status==='approved'?'<span class="pub">公開中</span>':t.status==='paused'?'<span class="warn">募集停止中</span>':'<span class="warn">承認待ち</span>';
     el('cm-badges').innerHTML='<span>'+es(PLAN[pl]||pl.toUpperCase())+'</span>'+st;
-    el('cm-view').href='club.html?id='+encodeURIComponent(t.id); el('mp-enrich-view').href='club.html?id='+encodeURIComponent(t.id);
+    /* 短いURL（/c/<slug>/）は公開中のクラブにだけある。あればそれを見せる・無ければ従来のURL */
+    var slug=(t.status==='approved'&&window.CHIBI_SLUGS)?window.CHIBI_SLUGS[t.id]:null;
+    var pageHref=slug?('/c/'+slug+'/'):('club.html?id='+encodeURIComponent(t.id));
+    el('cm-view').href=pageHref; el('mp-enrich-view').href=pageHref;
+    var ub=el('cm-url'); if(ub){ ub.hidden=!slug; if(slug){ var full='chibispo.com/c/'+slug; el('cm-url-v').textContent=full;
+      el('cm-url-copy').onclick=function(){ var b=this,done=function(){ b.textContent='コピーしました'; setTimeout(function(){ b.textContent='コピー'; },1800); };
+        if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText('https://'+full+'/').then(done,function(){ prompt('このURLをコピーしてください','https://'+full+'/'); });
+        else prompt('このURLをコピーしてください','https://'+full+'/'); }; } }
     var sub=[t.sport,t.pref,t.city].filter(Boolean).join('・'); el('cm-sub').textContent=sub;
   }
 

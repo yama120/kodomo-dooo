@@ -2,7 +2,7 @@
    静的ページ＋承認済みクラブの詳細ページを列挙し、Googleに発見させる。
    実行： node build-sitemap.mjs
    クラブを増やしたら、掲載承認のあとに流し直すこと（GitHub Actionsで自動化してもよい）。 */
-import { writeFileSync, readdirSync, existsSync } from "node:fs";
+import { writeFileSync, readdirSync, existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, dirname, relative, sep } from "node:path";
 
@@ -73,6 +73,14 @@ const areaDirs = [];
   }
 })(existsSync(join(ROOT, "clubs")) ? join(ROOT, "clubs") : ROOT);
 
+/* クラブの正規URL。build-club-pages.mjs が先に走っている前提（ページが無ければ従来の ?id= を載せる） */
+const SLUGS = existsSync(join(ROOT, "club-slugs.json"))
+  ? JSON.parse(readFileSync(join(ROOT, "club-slugs.json"), "utf8")).clubs : {};
+const clubPath = (id) => {
+  const s = SLUGS[id] && SLUGS[id].slug;
+  return s && existsSync(join(ROOT, "c", s, "index.html")) ? `/c/${s}/` : `/club.html?id=${id}`;
+};
+
 const rows = [
   ...STATIC.map(([p, pr, cf]) => url(p, pr, cf)),
   // 階層が深いほど競合が少なく刺さりやすいので、市区町村×種目を少しだけ強めに置く
@@ -80,8 +88,9 @@ const rows = [
   ...SPORTS.map((s) => url(`/sport-${s}.html`, 0.7, "weekly")),
   ...CATEGORIES.map((c) => url(`/category-${c}.html`, 0.6, "weekly")),
   ...MAGAZINES.map((n) => url(`/magazine-${n}.html`, 0.6, "monthly")),
+  // 短いURL（/c/<slug>/）のページが実際に書き出されているクラブは、そちらを載せる（正規URLと揃える）
   ...clubs.map((c) =>
-    url(`/club.html?id=${c.id}`, 0.8, "weekly", c.created_at)),
+    url(clubPath(c.id), 0.8, "weekly", c.created_at)),
 ];
 
 writeFileSync(

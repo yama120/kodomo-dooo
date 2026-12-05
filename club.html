@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<!-- このファイルは /c/<slug>/ にも書き出される（build-club-pages.mjs）。相対パスの起点をルートに固定する。外さないこと -->
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -635,13 +637,16 @@ body{overflow-x:clip!important}
   <div class="wrap ft-note">© 2026 Chibispo All Rights Reserved.</div>
 </footer>
 <script src="supabase-lite.js?v=20260731"></script>
+<!-- クラブID→短いURLの対応表（生成物）。?id= で開かれたときに、正規URLとアドレスバーを短いURLにするために読む -->
+<script src="/c/slugs.js"></script>
 <script src="club-card.js?v=20261004"></script>
 <script src="comment-guard.js?v=20260802"></script>
 <script src="site.js?v=20261004"></script>
 <script src="shared.js?v=20261005"></script>
 <script>
 (function(){
-  var id=new URLSearchParams(location.search).get('id');
+  /* 短いURL（/c/<slug>/）のページは build-club-pages.mjs が window.CHIBI_CLUB でIDを渡す。無ければ従来どおり ?id= */
+  var id=(window.CHIBI_CLUB&&window.CHIBI_CLUB.id)||new URLSearchParams(location.search).get('id');
   /* ===== クラブ詳細の充実化（2026-09-24）：teams の新しい列を描く ===== */
   var API_BASE='https://api.chibispo.com';
   var ICO={
@@ -846,7 +851,13 @@ body{overflow-x:clip!important}
       var desc=[esc(t.name)+'（'+area+'）の'+esc(t.sport||'スポーツ')+'クラブ。',(t.age_groups&&t.age_groups.length)?'対象は'+t.age_groups.join('・')+'。':'',(t.fee_num!=null)?(Number(t.fee_num)===0?'月謝は無料。':'月謝は'+yen(t.fee_num)+'〜。'):'',(t.days&&t.days.length)?t.days.join('・')+'曜に活動。':'',t.trial?'体験・見学を受け付けています。':''].join('').slice(0,150);
       function meta(sel,attr,val,content){ var e=head.querySelector(sel); if(!e){ e=document.createElement('meta'); e.setAttribute(attr,val); head.appendChild(e); } e.setAttribute('content',content); }
       var canon=head.querySelector('link[rel="canonical"]'); if(!canon){ canon=document.createElement('link'); canon.rel='canonical'; head.appendChild(canon); }
-      canon.href='https://chibispo.com/club.html?id='+encodeURIComponent(t.id);
+      /* 短いURLがあるクラブは、そちらを正規URLにする（?id= で開かれても検索エンジンには短いほうを伝える） */
+      var slug=(window.CHIBI_CLUB&&window.CHIBI_CLUB.slug)||(window.CHIBI_SLUGS&&window.CHIBI_SLUGS[t.id]);
+      canon.href=slug?('https://chibispo.com/c/'+slug+'/'):('https://chibispo.com/club.html?id='+encodeURIComponent(t.id));
+      /* ?id= で開かれたときは、アドレスバーだけ短いURLに替える（ページは読み直さない）。
+         ブラウザの共有・URLコピーが短いURLになり、LINE等でクラブ名と写真が出る。
+         転送（location.replace）にしないのは、流入元とクラブ別アクセス集計（GA4）を変えないため。id 以外のパラメータは残す */
+      if(slug&&!window.CHIBI_CLUB&&history.replaceState&&/^https?:$/.test(location.protocol)){ try{ var q=new URLSearchParams(location.search); q.delete('id'); var qs=q.toString(); history.replaceState(history.state,'','/c/'+slug+'/'+(qs?'?'+qs:'')+location.hash); }catch(_){} }
       meta('meta[name="description"]','name','description',desc);
       meta('meta[property="og:title"]','property','og:title',esc(t.name)+'｜チビスポ');
       meta('meta[property="og:description"]','property','og:description',desc);
@@ -855,7 +866,8 @@ body{overflow-x:clip!important}
       var ld={'@context':'https://schema.org','@type':'SportsActivityLocation',name:t.name,url:canon.href,description:desc,address:{'@type':'PostalAddress',addressCountry:'JP',addressRegion:t.pref||undefined,addressLocality:t.city||undefined,streetAddress:(t.address1||t.address)||undefined}};
       if(t.photo_url) ld.image=t.photo_url; if(t.website_url) ld.sameAs=[t.website_url];
       if(t.fee_num!=null) ld.priceRange=Number(t.fee_num)===0?'無料':yen(t.fee_num)+'〜/月';
-      var sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(ld); head.appendChild(sc);
+      /* 短いURLのページには生成時に構造化データを焼き込んであるので、二重に入れない */
+      if(!window.CHIBI_CLUB){ var sc=document.createElement('script'); sc.type='application/ld+json'; sc.textContent=JSON.stringify(ld); head.appendChild(sc); }
     })();
 
     /* ---- ヒーロー（動画があれば動画、なければ写真） ---- */
