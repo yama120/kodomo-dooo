@@ -93,7 +93,7 @@ body .sec.pr .sec-h h2{font-size:clamp(19px,4.6vw,26px);line-height:1.3;letter-s
 .clinks a,.clinks .cp{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:900;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 .clinks a:hover,.clinks .cp:hover{border-color:var(--ink);transform:translateY(-1px)}
 /* クラブページのURLをコピーするボタン（リンクの並びの最後） */
-.clinks .cp{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.clinks .cp{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap;box-sizing:border-box}
 .clinks .cp i{background:var(--ink)}
 .clinks .cp i svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .clinks i{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;flex:none;color:#fff}
@@ -990,7 +990,8 @@ body{overflow-x:clip!important}
       el('cd-links').innerHTML=l.join(''); el('cd-links').hidden=false;
       el('cd-copy-url').addEventListener('click',function(){
         var b=this, lb=b.querySelector('span'), c=document.querySelector('link[rel="canonical"]'), u=(c&&c.href)||location.href;
-        function done(){ lb.textContent='コピーしました'; setTimeout(function(){ lb.textContent='URLをコピー'; },1800); try{ if(window.gtag) gtag('event','club_url_copy',{team_id:t.id,team_name:t.name||''}); }catch(_){} }
+        /* 押した後に幅が変わると次の行へ折り返すので、元の幅に固定してから文言を替える（文言も元より短くする） */
+        function done(){ b.style.width=b.offsetWidth+'px'; lb.textContent='コピー済み'; setTimeout(function(){ lb.textContent='URLをコピー'; b.style.width=''; },1800); try{ if(window.gtag) gtag('event','club_url_copy',{team_id:t.id,team_name:t.name||''}); }catch(_){} }
         function manual(){ prompt('このURLをコピーしてください',u); }
         if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,manual); else manual();
       });
