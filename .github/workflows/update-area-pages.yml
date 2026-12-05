@@ -15,6 +15,17 @@ on:
   schedule:
     - cron: "0 21 * * *"    # UTC 21:00 = 日本時間 6:00
   workflow_dispatch:         # 手動実行ボタン（急ぎで反映したいとき）
+  # 短いURLの名前（club-slugs.json）が足されたら、すぐページを作る。
+  # 日本語名の新規クラブにはクラウドルーティンが名前を付けて push する（手順は AUTO-CLUB-SLUGS.md）。
+  # このワークフロー自身のコミット（GITHUB_TOKEN）では起動しないので、ループにはならない
+  push:
+    branches: [main]
+    paths: [club-slugs.json]
+
+# 定時実行と push 起動が重なっても、同時に2本走らせない（生成物のコミットがぶつかるため）
+concurrency:
+  group: update-pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -41,7 +52,7 @@ jobs:
 
       - name: 差分があればコミットする
         run: |
-          git add clubs c club-slugs.json sitemap.xml
+          git add clubs c club-slugs.json club-slugs-pending.json sitemap.xml
           if git diff --cached --quiet; then
             echo "変更なし。コミットしません。"
             exit 0
@@ -49,4 +60,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "地域ページとサイトマップを自動更新"
+          # 生成中に別の push（名前の追記など）が入っていても落ちないよう、取り込んでから送る
+          git pull --rebase origin main
           git push

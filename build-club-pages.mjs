@@ -1,6 +1,7 @@
 /* クラブごとの短いURL（/c/<slug>/）のページを静的HTMLで生成する。
    実行： node build-club-pages.mjs          （生成する）
-          node build-club-pages.mjs --check  （対応表の検査だけ。何も書かない）
+          node build-club-pages.mjs --check     （DBも読んで、付く名前・未設定のクラブを表示。何も書かない）
+          node build-club-pages.mjs --validate  （対応表の形式・重複の検査だけ。通信しない）
 
    ■ 何をしているか
    クラブ詳細（club.html）をそのまま型として読み込み、
@@ -24,7 +25,9 @@
 
    ■ slug の決め方（club-slugs.json が唯一の正）
      ・英数字だけの名前の新規クラブは、ここで機械的に付けて club-slugs.json に書き足す
-     ・日本語を含む名前は読みを機械で決められないので付けない（一覧に出すだけ。人かAIが追記する）
+     ・日本語を含む名前は読みを機械で決められないので、ここでは付けない。
+       club-slugs-pending.json に書き出し、クラウドルーティンが AUTO-CLUB-SLUGS.md に従って
+       club-slugs.json に追記する（追記の push で自動更新がもう一度走り、ページができる）
      ・slug を変えるときは、古い値を old に移す。旧URLは転送ページとして残り続ける
      ・一度使った slug は、別のクラブに使い回さない（配布済みのチラシが別のクラブに飛ぶため） */
 import { writeFileSync, mkdirSync, rmSync, existsSync, readFileSync } from "node:fs";
@@ -36,11 +39,12 @@ const ORIGIN = "https://chibispo.com";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "c");
 const MAP_FILE = join(ROOT, "club-slugs.json");
+const PENDING_FILE = join(ROOT, "club-slugs-pending.json");
 const SB = "https://emkpkomrgknzrmxqbrvx.supabase.co";
 const KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVta3Brb21yZ2tuenJteHFicnZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Nzg0MTYsImV4cCI6MjA5MjU1NDQxNn0.YmtVc_0le-EDjGzv1PJHet0ShnhfFZLIYT587FzcJHQ";
 
-const COLS = "id,name,sport,pref,city,address,address1,age_groups,fee_num,days,trial,photo_url,website_url,created_at";
+const COLS = "id,name,sport,pref,city,address,address1,age_groups,fee_num,days,trial,photo_url,website_url,instagram,created_at";
 
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const RESERVED = new Set(["index", "slugs", "new", "admin", "api", "assets"]);
@@ -68,6 +72,10 @@ function validateMap() {
   return seen;
 }
 const used = validateMap();
+if (process.argv.includes("--validate")) {
+  console.log(`club-slugs.json は正常です（${Object.keys(map).length}クラブ・slug ${used.size}個）。`);
+  process.exit(0);
+}
 
 /* ============ クラブを取得 ============ */
 const res = await fetch(`${SB}/rest/v1/teams?select=${COLS}&status=eq.approved&order=created_at.asc`, {
@@ -193,4 +201,13 @@ for (const p of [...pages, ...redirects]) {
 }
 writeFileSync(join(OUT, "slugs.js"), slugsJs);
 if (added.length) writeFileSync(MAP_FILE, JSON.stringify(mapDoc, null, 1) + "\n");
+/* 名前が未設定のクラブを書き出す（クラウドルーティンが読む。0件でも空の一覧で上書きする）。
+   日時は入れない。中身が同じなら毎朝の差分が出ないようにするため */
+writeFileSync(PENDING_FILE, JSON.stringify({
+  _: "短いURLの名前が未設定のクラブ（生成物・手で編集しない）。名前の付け方は AUTO-CLUB-SLUGS.md",
+  pending: unnamed.map((c) => ({
+    id: c.id, name: c.name, pref: c.pref || "", city: c.city || "", sport: c.sport || "",
+    instagram: c.instagram || "", website_url: c.website_url || "",
+  })),
+}, null, 1) + "\n");
 console.log(`/c/ に ${pages.length + redirects.length}ページと slugs.js を書き出しました。`);
