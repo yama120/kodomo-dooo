@@ -1416,16 +1416,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chibispo.com/clubs/okinawa/uruma/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://chibispo.com/clubs/okinawa/uruma/sport/volleyball/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://chibispo.com/clubs/osaka/habikino/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -2389,12 +2379,6 @@
   </url>
   <url>
     <loc>https://chibispo.com/c/yakiri-sc/</loc>
-    <lastmod>2026-10-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://chibispo.com/c/love-volleyball-uruma/</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
