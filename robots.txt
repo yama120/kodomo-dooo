@@ -9,6 +9,7 @@ Disallow: /club-mypage.html
 Disallow: /login.html
 Disallow: /register.html
 Disallow: /reset-password.html
+Disallow: /email-change.html
 Disallow: /account-delete.html
 Disallow: /join.html
 Disallow: /join-club.html

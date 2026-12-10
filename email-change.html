@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="チビスポ">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<title>メールアドレス変更の確認 | チビスポ</title>
+<meta name="description" content="チビスポのログイン用メールアドレス変更の確認ページです。">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="チビスポ">
+<meta property="og:title" content="メールアドレス変更の確認 | チビスポ">
+<meta property="og:description" content="チビスポのログイン用メールアドレス変更の確認ページです。">
+<meta property="og:url" content="https://chibispo.com/email-change.html">
+<meta property="og:image" content="https://chibispo.com/assets/ogp.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Zen+Old+Mincho:wght@600;900&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261004">
+<style>.ec-pg{background:#f5f7f9;color:#1f2430;padding:40px 16px 70px;display:flex;justify-content:center}
+.ec-pg *,.ec-pg *::before,.ec-pg *::after{box-sizing: border-box; margin: 0; padding: 0;}
+.ec-pg{--primary: #E43B4D; --brand: #E43B4D; --bg: #f5f7f9; --text: #1f2430; --muted: #8a93a0; --border: #e6e9ed; --radius: 18px; --shadow: 0 4px 18px rgba(20,28,38,.06);}
+.ec-pg .ec-card{background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 30px 26px 26px; width: 100%; max-width: 400px;}
+.ec-pg .brand{display: flex; flex-direction: column; align-items: center; margin-bottom: 18px;}
+.ec-pg .brand svg{width: 56px; height: 56px;}
+.ec-pg .brand span{font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 22px; color: var(--brand); margin-top: 6px; letter-spacing: .02em;}
+.ec-pg h1{font-size: 1rem; font-weight: 800; text-align: center; margin-bottom: 6px;}
+.ec-pg p{font-size: .88rem; color: var(--muted); margin-bottom: 20px; text-align: center;}
+.ec-pg .form-group{margin-bottom: 16px; text-align: left;}
+.ec-pg .form-group label{display: block; font-size: 12.5px; font-weight: 700; color: #3a4452; margin-bottom: 6px;}
+.ec-pg .form-group input{width: 100%; padding: 12px 13px; border: 1px solid var(--border); border-radius: 9px; font-size: .95rem; font-family: inherit; outline: none; transition: border-color .15s;}
+.ec-pg .form-group input:focus{border-color: var(--primary);}
+.ec-pg .ec-btn{width: 100%; padding: 14px 0; background: var(--brand); color: #fff; border: none; border-radius: 10px; font-size: .95rem; font-weight: 800; font-family: inherit; cursor: pointer; transition: opacity .15s;}
+.ec-pg .ec-btn:hover{opacity: .9;}
+.ec-pg .ec-btn:disabled{opacity: .5; cursor: not-allowed;}
+.ec-pg .alert{padding: 12px 16px; border-radius: 10px; font-size: .88rem; margin-bottom: 16px; text-align: left;}
+.ec-pg .alert-success{background: #dcfce7; color: #15803d; border: 1px solid #86efac;}
+.ec-pg .alert-error{background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;}
+.ec-pg .ec-row{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:10px;}
+.ec-pg .ec-row span{font-size:11.5px;font-weight:700;color:var(--muted);}
+.ec-pg .ec-row b{font-size:.95rem;font-weight:800;color:var(--text);word-break:break-all;}
+.ec-pg #confirmBtn{margin-top:8px;}
+.ec-pg .ec-link{display:block;text-align:center;margin-top:16px;font-size:.88rem;font-weight:800;color:var(--brand);text-decoration:underline;}</style>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZBBNYC37Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5ZBBNYC37Y');
+</script>
+</head>
+<body>
+<header class="site-hd">
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><img class="lg-w" src="assets/logo-wide.webp?v=3" alt="チビスポ｜地域スポーツを、もっと身近に。" width="700" height="220"><img class="lg-s" src="assets/logo-sm.webp?v=3" alt="チビスポ" width="336" height="96"><span class="logo-tg">地域スポーツを、もっと身近に。</span></a>
+    <nav class="hd-nav">
+      <a href="search.html">クラブを探す</a>
+      <a href="map.html">地図から探す</a>
+      <a href="about.html">チビスポとは</a>
+      <a href="partner.html">クラブ・事業者の方へ</a>
+    </nav>
+    <div class="hd-r">
+      <a class="hd-ic" href="mypage.html#fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.5-7 9-7 9z"/></svg><span>お気に入り</span></a>
+      <a class="hd-ic hd-out" href="club-mypage.html"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/></svg><span>クラブログイン</span></a>
+      <a class="hd-ic hd-out" href="login.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>ログイン</span></a>
+      <a class="hd-ic hd-in" href="mypage.html"><span class="hd-av">M</span><span>マイページ</span></a>
+      <a class="hd-cta" href="listing.html">クラブを載せる</a>
+      <button class="hd-burger" type="button" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="ec-pg">
+<div class="ec-card">
+  <div class="brand" role="img" aria-label="チビスポ">
+    <svg viewBox="0 0 88 92" fill="none" aria-hidden="true">
+      <path fill="#EF5D71" d="M10.5 66.8C5.3 53 8.3 39.8 16.3 29.8C23.4 20.8 34 15.8 45.2 16.1C47.8 12.9 50.7 9.8 54.8 7.4C54.5 11.4 53.8 14.7 52.5 17.8C59.1 16.2 66 16 72.6 17C69.8 21.1 67 24.4 63.6 27.4C69 27 74.1 27.1 79.2 27.9C75.5 32.7 71.7 36.6 67.3 40.4C70.9 46 72.5 52.7 71.5 59C70.8 63.3 69.1 67.3 66.4 70.8C60.6 78.4 50.8 82.8 39.7 82.8C28.1 82.8 17 77.8 10.5 66.8Z" />
+      <path fill="#FFFFFF" d="M42.2 77.4C37.4 77.6 32.7 77.2 28.3 75.7C23.2 74 18.8 70.8 15.8 66.3C13.3 62.5 12.4 57.7 13.0 52.7C13.7 46.8 16.3 41.6 20.5 38.2C24.2 35.3 28.7 34.3 33.1 35.4C35.2 36.0 36.9 37.1 38.3 38.8C39.5 37.0 41.2 35.7 43.1 35.1C47.3 33.7 51.9 34.5 56.0 37.2C60.8 40.4 64.0 45.9 64.6 52.4C65.1 57.6 64.1 62.8 61.4 66.7C58.2 71.2 53.4 74.3 47.9 75.9C46.0 76.5 44.1 77.0 42.2 77.4Z" />
+      <ellipse cx="28.8" cy="54.5" rx="3.2" ry="4.3" fill="#2F3340" />
+      <ellipse cx="46.5" cy="54.5" rx="3.2" ry="4.3" fill="#2F3340" />
+      <circle cx="20.7" cy="61.8" r="2.2" fill="#F8CDD3" />
+      <circle cx="54.3" cy="61.8" r="2.2" fill="#F8CDD3" />
+      <path d="M32.6 63.4C33.9 65.9 35.9 67.2 37.7 67.2C39.5 67.2 41.5 65.9 42.8 63.4"
+        fill="none" stroke="#2F3340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>チビスポ</span>
+  </div>
+  <h1>メールアドレス変更の確認</h1>
+  <p id="lead">確認しています…</p>
+  <div id="msg" class="alert" style="display:none;"></div>
+
+  <div id="confirmArea" style="display:none;">
+    <div class="ec-row"><span>変更前</span><b id="oldEmail"></b></div>
+    <div class="ec-row"><span>変更後</span><b id="newEmail"></b></div>
+    <button class="ec-btn" id="confirmBtn" type="button">このアドレスに変更する</button>
+  </div>
+  <a class="ec-link" id="backLink" href="club-mypage.html" style="display:none;">クラブマイページへ</a>
+</div>
+</main>
+<footer class="site-ft">
+  <div class="wrap ft">
+    <div class="ft-l">
+      <div class="ft-logo">チビ<span>スポ</span></div>
+      <p>チビスポは、地域・種目・雰囲気から、お子さまに合うスポーツクラブが見つかるサービスです。地図で近くから探せて、体験の申込みもそのまま。</p>
+      <div class="ft-sns">
+        <a href="https://www.instagram.com/chibi_spo" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@chibi_spo" target="_blank" rel="noopener">Threads</a><a href="https://www.facebook.com/profile.php?id=61595587867293" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="ft-r">
+      <div class="ft-app">
+        <img src="assets/app-hero/app-icon-512.webp" alt="チビスポ">
+        <div class="tx">アプリなら新着の<br>クラブ情報が早く届く！</div>
+        <a class="btn" href="https://apps.apple.com/jp/app/id6797169414" target="_blank" rel="noopener" data-app-store-cta>アプリを開く</a>
+      </div>
+      <div class="ft-links">
+        <a href="about.html">チビスポとは</a><a href="faq.html">よくある質問</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a><a href="partner.html">クラブ・事業者の方へ</a><a href="plans.html">料金プラン</a><a href="sponsors.html">スポンサー募集</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap ft-note">© 2026 Chibispo All Rights Reserved.</div>
+</footer>
+<script src="supabase-lite.js?v=20260731"></script>
+<script src="shared.js?v=20261004"></script>
+<script>
+const SUPABASE_URL = 'https://emkpkomrgknzrmxqbrvx.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVta3Brb21yZ2tuenJteHFicnZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Nzg0MTYsImV4cCI6MjA5MjU1NDQxNn0.YmtVc_0le-EDjGzv1PJHet0ShnhfFZLIYT587FzcJHQ';
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* 確認メールのリンク（?token=…）で開くページ。
+   開いただけでは変更しない。メールの安全確認ソフトがリンクを自動で開いても
+   勝手に切り替わらないよう、ボタンを押したときにだけ確定する。
+   ログインしていない端末で開いても進められる（トークンが本人確認） */
+(function () {
+  const FN = SUPABASE_URL + '/functions/v1/change-email';
+  const token = new URLSearchParams(location.search).get('token') || '';
+  const $ = (id) => document.getElementById(id);
+  const show = (ok, text) => {
+    $('msg').textContent = text;
+    $('msg').className = 'alert ' + (ok ? 'alert-success' : 'alert-error');
+    $('msg').style.display = 'block';
+  };
+  const call = (action) => fetch(FN, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, token }),
+  }).then((r) => r.json());
+  const ERR = {
+    bad_token: 'このリンクは使えません。お手数ですが、クラブマイページからもう一度お手続きください。',
+    expired: 'リンクの有効期限（24時間）が切れました。クラブマイページからもう一度お手続きください。',
+    stale: 'このリンクは無効になりました。あとから別の変更が行われています。',
+    email_in_use: 'このメールアドレスは、すでに別のアカウントで使われています。別のアドレスでお手続きください。',
+  };
+  const fail = (d) => {
+    $('lead').style.display = 'none';
+    $('confirmArea').style.display = 'none';
+    if (d && d.error === 'already_done') show(true, 'メールアドレスの変更は完了しています。新しいアドレスでログインできます。');
+    else show(false, ERR[d && d.error] || '変更できませんでした。時間をおいてお試しください。');
+    $('backLink').style.display = 'block';
+  };
+
+  if (!token) { fail({ error: 'bad_token' }); return; }
+
+  call('peek').then((d) => {
+    if (!d || !d.ok) { fail(d); return; }
+    $('oldEmail').textContent = d.old_email;
+    $('newEmail').textContent = d.new_email;
+    $('lead').textContent = 'ログインに使うメールアドレスを、下のとおり変更します。';
+    $('confirmArea').style.display = 'block';
+  }).catch(() => fail(null));
+
+  $('confirmBtn').addEventListener('click', () => {
+    const btn = $('confirmBtn');
+    btn.disabled = true; btn.textContent = '変更中...';
+    call('confirm').then((d) => {
+      if (!d || !d.ok) { fail(d); return; }
+      $('lead').style.display = 'none';
+      $('confirmArea').style.display = 'none';
+      show(true, 'メールアドレスを ' + d.new_email + ' に変更しました。次回から新しいアドレスでログインしてください。パスワードはそのままです。');
+      $('backLink').style.display = 'block';
+    }).catch(() => { btn.disabled = false; btn.textContent = 'このアドレスに変更する'; show(false, '通信に失敗しました。もう一度お試しください。'); });
+  });
+})();
+</script>
+</body>
+</html>

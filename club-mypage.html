@@ -843,6 +843,23 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
       <p style="margin:10px 0 0;text-align:center;"><a href="dashboard/index.html?demo=1" style="color:#E43B4D;font-size:12.5px;font-weight:800;text-decoration:underline;">📊 プロプランの分析画面をサンプルで見る →</a></p>
     </div>
 
+    <!-- ログイン用メールアドレスの変更。
+         担当者の交代やアドレスの廃止で、ログインのアドレスを替えたい場面がある。
+         新しいアドレスに確認メールを送り、リンクを押した時点で切り替える
+         （打ち間違えたアドレスに切り替わってログインできなくなるのを防ぐ） -->
+    <div class="mp-card" data-pane="settings" id="em-card">
+      <h2 class="mp-h2">ログイン用メールアドレスの変更</h2>
+      <p class="mp-lead">新しいアドレスに確認メールを送ります。メール内のボタンを押すと切り替わり、体験申込みなどのお知らせも新しいアドレスに届きます。</p>
+      <div class="mp-group"><label class="mp-label">現在のメールアドレス</label><div id="em-current" style="font-size:14px;font-weight:700;color:#1f2a37;word-break:break-all;">—</div></div>
+      <div id="em-form">
+        <div class="mp-group"><label class="mp-label" for="em-new">新しいメールアドレス</label><input class="mp-input" id="em-new" type="email" autocomplete="off" inputmode="email"></div>
+        <div class="mp-group"><label class="mp-label" for="em-pw">現在のパスワード<span style="font-weight:500;color:#9aa3ad;font-size:11px;margin-left:5px;">（ご本人の確認のため）</span></label><input class="mp-input" id="em-pw" type="password" autocomplete="current-password"></div>
+        <div id="em-msg" style="display:none;font-size:13px;font-weight:700;border-radius:10px;padding:11px 13px;margin-bottom:12px;"></div>
+        <button class="mp-btn" id="em-save" style="background:#28323f;box-shadow:none;">確認メールを送る</button>
+      </div>
+      <p class="hint" id="em-oauth" style="display:none;margin:0;">Googleアカウントでログインしているため、この画面では変更できません。変更をご希望の場合は <a href="contact.html" style="color:#E43B4D;font-weight:700;">お問い合わせ</a> からご連絡ください。</p>
+    </div>
+
     <!-- パスワード変更 -->
     <div class="mp-card" data-pane="settings">
       <h2 class="mp-h2">パスワードの変更</h2>
@@ -1501,6 +1518,7 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
 
   function loadTeam(userId, silent){
     currentUserId=userId;
+    paintLoginEmail();
     fetchMyClubs(userId).then(function(res){
       if(res.error||!res.data||!res.data.length){
         // 初回の自動セッション判定ではエラーを出さず、静かにログイン画面を表示
@@ -2366,6 +2384,52 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
         savePhotos(function(ok){ photoBusy=false; msgPhoto(ok, ok?'写真を追加しました。下で表示位置を調整できます。':'追加の保存に失敗しました。'); if(ok){ openEditor(photoList.length-1); } else { renderPhotos(); } });
       });
     });
+  });
+
+  /* ---- ログイン用メールアドレスの変更 ---- */
+  function paintLoginEmail(){
+    db.auth.getUser().then(function(r){
+      var u=r&&r.data&&r.data.user; if(!u) return;
+      $('em-current').textContent=u.email||'—';
+      // Google でログインしている人はパスワードを持たないので、フォームを出さない
+      var am=u.app_metadata||{};
+      var provs=(am.providers&&am.providers.length)?am.providers:[am.provider||'email'];
+      var hasPw=provs.indexOf('email')>=0;
+      $('em-form').style.display=hasPw?'block':'none';
+      $('em-oauth').style.display=hasPw?'none':'block';
+    }).catch(function(){});
+  }
+  $('em-save').addEventListener('click',function(){
+    var em=($('em-new').value||'').trim(), pw=$('em-pw').value||'';
+    var cur=($('em-current').textContent||'').trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ msg($('em-msg'),false,'メールアドレスの形式が正しくありません。'); $('em-new').focus(); return; }
+    if(em.toLowerCase()===cur){ msg($('em-msg'),false,'現在と同じメールアドレスです。'); $('em-new').focus(); return; }
+    if(!pw){ msg($('em-msg'),false,'現在のパスワードを入力してください。'); $('em-pw').focus(); return; }
+    var btn=$('em-save'); btn.disabled=true; btn.textContent='送信中...';
+    var fin=function(ok,text){ btn.disabled=false; btn.textContent='確認メールを送る'; msg($('em-msg'),ok,text); };
+    var errText={
+      wrong_password:'パスワードが正しくありません。',
+      rate_limited:'試行回数が多すぎます。しばらく待ってからお試しください。',
+      bad_email:'メールアドレスの形式が正しくありません。',
+      same_email:'現在と同じメールアドレスです。',
+      oauth_account:'Googleアカウントでログインしているため、この画面では変更できません。',
+      no_auth:'ログインの有効期限が切れました。ログインし直してください。',
+      invalid_token:'ログインの有効期限が切れました。ログインし直してください。'
+    };
+    db.auth.getSession().then(function(res){
+      var tok=res&&res.data&&res.data.session&&res.data.session.access_token;
+      return fetch(SBU+'/functions/v1/change-email',{
+        method:'POST',
+        headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},
+        body:JSON.stringify({action:'request', new_email:em, password:pw}),
+      });
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(!d||!d.ok){ fin(false, errText[d&&d.error]||'送信に失敗しました。時間をおいてお試しください。'); return; }
+      // メールが実際に出たときだけ「送りました」と言う（Resend は成功時 200 を返す）
+      if(d.mail!==200){ fin(false,'確認メールを送れませんでした。時間をおいてお試しください。'); return; }
+      $('em-new').value=''; $('em-pw').value='';
+      fin(true, em+' に確認メールを送りました。メール内のボタンを押すと変更が完了します（24時間有効）。それまではこれまでのアドレスでログインできます。');
+    }).catch(function(){ fin(false,'通信に失敗しました。'); });
   });
 
   $('pw-save').addEventListener('click',function(){
