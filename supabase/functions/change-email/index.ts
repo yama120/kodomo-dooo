@@ -83,6 +83,27 @@ async function readToken(token: unknown): Promise<{ p?: Payload; error?: string 
   }
 }
 
+/* そのアドレスを別のアカウントがすでに使っているか。
+   以前に作った保護者アカウントなどが残っていると、変更は必ず失敗する。
+   確認メールを送る前に止めて、理由をそのまま伝える。
+   調べられなかったときは false（止めない）。確定時にもう一度判定する */
+async function emailTaken(addr: string, selfId: string): Promise<boolean> {
+  try {
+    for (let page = 1; page <= 5; page++) {
+      const r = await fetch(
+        `${SUPABASE_URL}/auth/v1/admin/users?filter=${encodeURIComponent(addr)}&page=${page}&per_page=100`,
+        { headers: { apikey: SERVICE_ROLE, Authorization: `Bearer ${SERVICE_ROLE}` } },
+      );
+      if (!r.ok) return false;
+      const j = await r.json();
+      const users = (Array.isArray(j) ? j : j?.users || []) as { id: string; email?: string }[];
+      if (users.some((u) => u.id !== selfId && norm(u.email) === addr)) return true;
+      if (users.length < 100) return false;
+    }
+  } catch (_e) { /* 調べられなければ止めない */ }
+  return false;
+}
+
 async function sendMail(to: string, subject: string, inner: string): Promise<number | string> {
   if (!RESEND_API_KEY) return 'skipped_no_key';
   const r = await fetch('https://api.resend.com/emails', {
@@ -149,6 +170,7 @@ async function handle(req: Request): Promise<Response> {
       body: JSON.stringify({ email: user.email, password: String(password || '') }),
     });
     if (!pr.ok) return json({ ok: false, error: pr.status === 429 ? 'rate_limited' : 'wrong_password' }, 403);
+    if (await emailTaken(newAddr, user.id)) return json({ ok: false, error: 'email_in_use' }, 409);
 
     if (isTestAddr(oldAddr) && !isTestAddr(newAddr)) {
       return json({ ok: true, mail: 'skipped_test_account_to_real_recipient' });
@@ -200,7 +222,9 @@ async function handle(req: Request): Promise<Response> {
     if (uerr) {
       const m = String((uerr as { code?: string }).code || '') + ' ' + String(uerr.message || '');
       console.error('change-email update_failed', p.uid, m);
-      if (/exists|already|registered|duplicate/i.test(m)) return json({ ok: false, error: 'email_in_use' }, 409);
+      if (/exists|already|registered|duplicate/i.test(m) || await emailTaken(p.neu, p.uid)) {
+        return json({ ok: false, error: 'email_in_use' }, 409);
+      }
       return json({ ok: false, error: 'update_failed', detail: m.trim().slice(0, 200) }, 500);
     }
 

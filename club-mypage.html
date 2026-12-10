@@ -2409,6 +2409,7 @@ body[data-mp-pane="inbox"] [data-pane]:not([data-pane="inbox"]),body[data-mp-pan
     var fin=function(ok,text){ btn.disabled=false; btn.textContent='確認メールを送る'; msg($('em-msg'),ok,text); };
     var errText={
       wrong_password:'パスワードが正しくありません。',
+      email_in_use:'このメールアドレスは、すでに別のアカウント（以前に登録した保護者アカウントなど）で使われています。そのアカウントを退会するか、別のアドレスをお使いください。',
       rate_limited:'試行回数が多すぎます。しばらく待ってからお試しください。',
       bad_email:'メールアドレスの形式が正しくありません。',
       same_email:'現在と同じメールアドレスです。',
