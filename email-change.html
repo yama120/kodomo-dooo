@@ -164,7 +164,8 @@ const db = createClient(SUPABASE_URL, SUPABASE_KEY);
     $('lead').style.display = 'none';
     $('confirmArea').style.display = 'none';
     if (d && d.error === 'already_done') show(true, 'メールアドレスの変更は完了しています。新しいアドレスでログインできます。');
-    else show(false, ERR[d && d.error] || '変更できませんでした。時間をおいてお試しください。');
+    else show(false, ERR[d && d.error] || ('変更できませんでした。お手数ですが、この画面のまま info@chibispo.com までご連絡ください。'
+      + '（エラー：' + ((d && d.error) || 'network') + ((d && d.detail) ? ' / ' + d.detail : '') + '）'));
     $('backLink').style.display = 'block';
   };
 

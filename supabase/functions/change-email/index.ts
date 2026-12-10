@@ -108,6 +108,15 @@ async function sendMail(to: string, subject: string, inner: string): Promise<num
 }
 
 serve(async (req) => {
+  try {
+    return await handle(req);
+  } catch (e) {
+    console.error('change-email exception', e);
+    return json({ ok: false, error: 'exception', detail: String((e as Error)?.message || e).slice(0, 200) }, 500);
+  }
+});
+
+async function handle(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
 
@@ -190,8 +199,9 @@ serve(async (req) => {
     const { error: uerr } = await admin.auth.admin.updateUserById(p.uid, { email: p.neu, email_confirm: true });
     if (uerr) {
       const m = String((uerr as { code?: string }).code || '') + ' ' + String(uerr.message || '');
+      console.error('change-email update_failed', p.uid, m);
       if (/exists|already|registered|duplicate/i.test(m)) return json({ ok: false, error: 'email_in_use' }, 409);
-      return json({ ok: false, error: 'update_failed' }, 500);
+      return json({ ok: false, error: 'update_failed', detail: m.trim().slice(0, 200) }, 500);
     }
 
     /* 通知先を揃える。ここから先が失敗してもログインの変更は済んでいるので、
@@ -234,4 +244,4 @@ serve(async (req) => {
   }
 
   return json({ ok: false, error: 'unknown_action' }, 400);
-});
+}
