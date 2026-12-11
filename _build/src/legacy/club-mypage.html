@@ -770,7 +770,7 @@
           <div class="mp-group"><label class="mp-label">連絡先メールアドレス<span class="req">必須</span><span class="sh">体験申込・質問の通知が届きます（ページには出ません）</span></label><input class="mp-input" id="f-email" type="email" placeholder="team@example.com"></div>
           <div class="g2">
             <div class="mp-group"><label class="mp-label">公式サイト URL</label><input class="mp-input" id="f-web" type="url" placeholder="https://example.com"></div>
-            <div class="mp-group"><label class="mp-label">Instagram<span class="opt">（@なし）</span></label><input class="mp-input" id="f-ig" type="text" placeholder="team_name"></div>
+            <div class="mp-group"><label class="mp-label">Instagram<span class="opt">（IDだけ・@なし）</span></label><input class="mp-input" id="f-ig" type="text" placeholder="team_name" autocapitalize="off" autocomplete="off"></div>
           </div>
           <div class="mp-group"><label class="mp-label">体験申込みフォームの URL<span class="opt">（任意）</span><span class="sh">クラブでお使いの申込みフォームがある場合だけ入れてください</span></label><input class="mp-input" id="f-trial-form" type="url" placeholder="https://forms.gle/xxxxx"><p class="hint">下の「保護者からの連絡を受ける窓口」で「クラブの申込みフォーム」にチェックを入れると、クラブページにボタンが出ます。</p></div>
           <div class="g2">
@@ -876,6 +876,15 @@
 <script src="supabase-lite.js?v=20260731"></script>
 <script>
 (function(){
+  function snsId(v,kind){ /* URLごと・@付き・?以降つきで入っていても、IDだけを取り出す。取り出せなければ空 */
+    var s=String(v==null?'':v).trim(), x=kind==='x';
+    var m=s.match(x?/(?:twitter|x)\.com\/+@?([A-Za-z0-9_]+)/i:/instagram\.com\/+@?([A-Za-z0-9._]+)/i);
+    if(m) s=m[1];
+    s=s.replace(/^@+/,'').split(/[?#\/\s]/)[0];
+    if(!x&&/^(p|reel|reels|tv|stories|explore)$/i.test(s)) return '';
+    return (x?/^[A-Za-z0-9_]{1,30}$/:/^[A-Za-z0-9._]{1,30}$/).test(s)?s:'';
+  }
+  window.chibiSnsId=snsId;
   if(!window.supabase) return;
   var db=supabase.createClient('https://emkpkomrgknzrmxqbrvx.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVta3Brb21yZ2tuenJteHFicnZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Nzg0MTYsImV4cCI6MjA5MjU1NDQxNn0.YmtVc_0le-EDjGzv1PJHet0ShnhfFZLIYT587FzcJHQ');
 
@@ -2273,6 +2282,9 @@
     var agemin=($('f-age-pre').checked && aminEl)?aminEl.value:null;
     var trialForm=$('f-trial-form').value.trim();
     if(trialForm && !/^https?:\/\/\S+$/i.test(trialForm)){ msg($('mp-save-msg'),false,'体験申込みフォームの URL は https:// から入れてください。'); $('f-trial-form').focus(); return; }
+    var igRaw=$('f-ig').value.trim(), igId=snsId(igRaw);
+    if(igRaw && !igId){ msg($('mp-save-msg'),false,'Instagram は ID だけを入れてください（例：team_name）。'); $('f-ig').focus(); return; }
+    $('f-ig').value=igId;
     var channels=[]; document.querySelectorAll('.f-ch:checked').forEach(function(c){ channels.push(c.value); });
     if(trialFormOk){
       if(!channels.length){ msg($('mp-save-msg'),false,'保護者からの連絡を受ける窓口を、1つ以上選んでください。'); window.scrollTo({top:0,behavior:'smooth'}); return; }
@@ -2297,7 +2309,7 @@
       fee:isNaN(feeNum)?null:('月'+feeNum.toLocaleString()+'円'),
       trial:trialEl?(trialEl.value==='true'):null,
       female_instructor:$('f-female').checked, girls_welcome:$('f-girls').checked,
-      instagram:$('f-ig').value.trim().replace(/^@/,'')||null,
+      instagram:igId||null,
       website_url:$('f-web').value.trim()||null, line_url:$('f-line').value.trim()||null
     };
     if(trialFormOk){ updates.trial_form_url=trialForm||null; updates.contact_channels=channels; }
@@ -2544,7 +2556,7 @@
       tagline:el('x-tagline').value.trim(), story:st, story_policies:leRead('policies'), features:leRead('features'), style:stRead(el('x-style')),
       greeting:{name:el('x-greet-name').value.trim(),role:el('x-greet-role').value.trim(),title:el('x-greet-title').value.trim(),body:el('x-greet-body').value.trim(),photo_url:greetPhoto},
       achievements:el('x-achievements').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean), achievement_photos:leRead('achph'), staff:leRead('staff'), cost_items:leRead('cost'), practice_log:leRead('log'),
-      member_count:el('x-member-count').value===''?null:+el('x-member-count').value, trial_fee:el('x-trial-fee').value.trim(), twitter:el('x-twitter').value.trim(), video_url:el('x-video').value.trim()
+      member_count:el('x-member-count').value===''?null:+el('x-member-count').value, trial_fee:el('x-trial-fee').value.trim(), twitter:(window.chibiSnsId(el('x-twitter').value,'x')||el('x-twitter').value.trim().replace(/^@+/,'')), video_url:el('x-video').value.trim()
     };
   }
   el('mp-save').addEventListener('click',function(){
