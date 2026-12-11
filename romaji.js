@@ -68,6 +68,7 @@ const CITY = {
   "亀岡市": "kameoka", "うるま市": "uruma", "加賀市": "kaga", "越谷市": "koshigaya",
   "生駒市": "ikoma", "品川区": "shinagawa", "熊谷市": "kumagaya", "射水市": "imizu",
   "名古屋市名東区": "nagoya-meito", "羽曳野市": "habikino",
+  "横浜市戸塚区": "yokohama-totsuka", "横浜市青葉区": "yokohama-aoba", "江東区": "koto", "栗東市": "ritto",
 };
 
 /* 種目。既存の sport-*.html のスラッグと合わせられるものは合わせている
@@ -102,7 +103,7 @@ function slug(kind, name) {
   const hit = TABLE[kind][name];
   if (!hit) {
     throw new Error(
-      `seo-romaji.mjs に ${LABEL[kind]}「${name}」のローマ字がありません。` +
+      `romaji.js に ${LABEL[kind]}「${name}」のローマ字がありません。` +
       `${kind.toUpperCase()} に追記してから再実行してください。`,
     );
   }
