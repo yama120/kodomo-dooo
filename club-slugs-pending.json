@@ -1,4 +1,68 @@
 {
  "_": "短いURLの名前が未設定のクラブ（生成物・手で編集しない）。名前の付け方は AUTO-CLUB-SLUGS.md",
- "pending": []
+ "pending": [
+  {
+   "id": "ac0a96c4-cba6-40cd-9a69-d2fccf711eae",
+   "name": "Infiny新体操クラブ",
+   "pref": "千葉県",
+   "city": "浦安市",
+   "sport": "新体操",
+   "instagram": "Infiny2014",
+   "website_url": "https://www.instagram.com/infiny2014?hvrq=NDJ3a3d3dmphNHBv&utm_source=qr"
+  },
+  {
+   "id": "d720142d-4e74-45df-a8f5-e6be85b7012e",
+   "name": "ジュネスＲＧ　戸塚教室",
+   "pref": "神奈川県",
+   "city": "横浜市戸塚区",
+   "sport": "新体操",
+   "instagram": "jeunesse.rg_2007",
+   "website_url": "https://jeunesserg.wixsite.com/yokohama"
+  },
+  {
+   "id": "dbb46bc9-81a5-4d45-be8e-4b7bf577ec3c",
+   "name": "ジュネスＲＧ　青葉台教室",
+   "pref": "神奈川県",
+   "city": "横浜市青葉区",
+   "sport": "新体操",
+   "instagram": "",
+   "website_url": "https://jeunesserg.wixsite.com/yokohama"
+  },
+  {
+   "id": "597041af-e017-45b3-a820-3342509fcae6",
+   "name": "南砂リトルスポーツクラブ",
+   "pref": "東京都",
+   "city": "江東区",
+   "sport": "体操",
+   "instagram": "minamisuna_little",
+   "website_url": ""
+  },
+  {
+   "id": "e923acb3-a116-4184-8252-eb3f9513ab7b",
+   "name": "栗東レスリングクラブ",
+   "pref": "滋賀県",
+   "city": "栗東市",
+   "sport": "レスリング",
+   "instagram": "https://www.instagram.com/ritto_wrestling?bqrl=dWRidzg5czRyZHV1",
+   "website_url": "https://share.google/0eEYNjj4Nyy1GDRCF"
+  },
+  {
+   "id": "af4d90a0-9fa3-4f3f-a665-8abcde0c751c",
+   "name": "草加ブラックパンサーズ",
+   "pref": "埼玉県",
+   "city": "草加市",
+   "sport": "フラッグフットボール",
+   "instagram": "",
+   "website_url": ""
+  },
+  {
+   "id": "eda1f2ca-5b4f-4070-9837-056836cc84f0",
+   "name": "斑鳩レスリングクラブ",
+   "pref": "奈良県",
+   "city": "生駒郡斑鳩町",
+   "sport": "レスリング",
+   "instagram": "",
+   "website_url": ""
+  }
+ ]
 }

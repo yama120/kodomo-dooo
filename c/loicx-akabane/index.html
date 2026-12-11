@@ -296,7 +296,9 @@ body{overflow-x:clip!important}
 .d-cbtns a{display:inline-flex;align-items:center;gap:9px;border:2px solid rgba(255,255,255,.85);color:#fff;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:900;text-decoration:none;backdrop-filter:blur(6px);background:rgba(255,255,255,.08)}
 .d-cbtns a.pri{background:#fff;color:var(--ink);border-color:#fff}
 .d-cbtns a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.d-cbtns a small{font-weight:700;opacity:.8}
+.d-cbtns a{max-width:100%;min-width:0;white-space:nowrap}
+.d-cbtns a svg{flex:none}
+.d-cbtns a small{font-weight:700;opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .d-connect .bgword{position:absolute;right:-10px;bottom:-22px;z-index:-1;font-family:'Anton',sans-serif;font-size:clamp(90px,18vw,220px);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);pointer-events:none;white-space:nowrap}
 /* チビスポアシスト：ページで一か所だけ「黄」（ロゴ4色の #FFB929） */
 #d-sup-blk{--sun:#FFB929;--sun-soft:#FFF6E3;--sun-deep:#D98A00;--ink2:#21315b;margin-top:44px}
@@ -651,6 +653,14 @@ body{overflow-x:clip!important}
 <script src="shared.js?v=20261005"></script>
 <script>
 (function(){
+  function snsId(v,kind){ /* URLごと・@付き・?以降つきで入っていても、IDだけを取り出す。取り出せなければ空 */
+    var s=String(v==null?'':v).trim(), x=kind==='x';
+    var m=s.match(x?/(?:twitter|x)\.com\/+@?([A-Za-z0-9_]+)/i:/instagram\.com\/+@?([A-Za-z0-9._]+)/i);
+    if(m) s=m[1];
+    s=s.replace(/^@+/,'').split(/[?#\/\s]/)[0];
+    if(!x&&/^(p|reel|reels|tv|stories|explore)$/i.test(s)) return '';
+    return (x?/^[A-Za-z0-9_]{1,30}$/:/^[A-Za-z0-9._]{1,30}$/).test(s)?s:'';
+  }
   /* 短いURL（/c/<slug>/）のページは build-club-pages.mjs が window.CHIBI_CLUB でIDを渡す。無ければ従来どおり ?id= */
   var id=(window.CHIBI_CLUB&&window.CHIBI_CLUB.id)||new URLSearchParams(location.search).get('id');
   /* ===== クラブ詳細の充実化（2026-09-24）：teams の新しい列を描く ===== */
@@ -703,7 +713,7 @@ body{overflow-x:clip!important}
       E('d-greet-blk').hidden=false;
     }
     /* 写真（Instagram の投稿リンクからクラブが登録）＋最近のできごと */
-    var handle=String(t.instagram||'').replace(/^@/,''); var prof=handle?'https://www.instagram.com/'+encodeURIComponent(handle)+'/':'';
+    var handle=snsId(t.instagram); var prof=handle?'https://www.instagram.com/'+encodeURIComponent(handle)+'/':'';
     var igs=arr(t.ig_photos).filter(function(p){ return p&&p.thumb; }).slice(0,6);
     var log=arr(t.practice_log).slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).slice(0,3);
     if(igs.length||log.length){
@@ -754,7 +764,7 @@ body{overflow-x:clip!important}
       if(handle) btns.push('<a class="ig" href="'+es(prof)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+ICO.ig+'</svg>Instagramをフォロー <small>@'+es(handle)+'</small></a>');
       if(t.website_url) btns.push('<a class="web" href="'+es(t.website_url)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+web+'</svg>公式サイトを見る</a>');
       if(t.line_url) btns.push('<a class="line" href="'+es(t.line_url)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+ln+'</svg>LINEで相談する</a>');
-      if(t.twitter) btns.push('<a class="x" href="https://x.com/'+es(String(t.twitter).replace(/^@/,''))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+xx+'</svg>Xをフォロー</a>');
+      if(snsId(t.twitter,'x')) btns.push('<a class="x" href="https://x.com/'+es(snsId(t.twitter,'x'))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+xx+'</svg>Xをフォロー</a>');
       if(btns.length){ E('d-cbtns').innerHTML=btns.join(''); con.hidden=false; }
     })();
     /* チビスポアシスト：受け取り口座が有効なクラブにだけ出す */
@@ -828,7 +838,7 @@ body{overflow-x:clip!important}
       function ok(u){ u=String(u||'').trim(); return /^https?:\/\//i.test(u)?u:''; }
       function es(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
       var sel=(Array.isArray(t.contact_channels)&&t.contact_channels.length)?t.contact_channels:['chibispo'];
-      var ig=String(t.instagram||'').replace(/^@/,'').trim();
+      var ig=snsId(t.instagram);
       var DEF={form:[ok(t.trial_form_url),'申込みフォームから申し込む'],website:[ok(t.website_url),'公式サイトから問い合わせる'],instagram:[ig?'https://www.instagram.com/'+encodeURIComponent(ig)+'/':'','Instagramで連絡する'],line:[ok(t.line_url),'LINEで相談する']};
       var ext=[]; ['form','website','instagram','line'].forEach(function(k){ if(sel.indexOf(k)>=0&&DEF[k][0]) ext.push({k:k,url:DEF[k][0],label:DEF[k][1]}); });
       var cc={hasChibi:sel.indexOf('chibispo')>=0||!ext.length,ext:ext}; window._cdContact=cc;
@@ -981,9 +991,9 @@ body{overflow-x:clip!important}
       };
       function a(cls,href,label){ return '<a class="'+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener"><i>'+IC[cls]+'</i>'+label+'</a>'; }
       var l=[];
-      if(t.instagram) l.push(a('ig','https://instagram.com/'+String(t.instagram).replace(/^@/,''),'Instagram'));
+      if(snsId(t.instagram)) l.push(a('ig','https://www.instagram.com/'+snsId(t.instagram)+'/','Instagram'));
       if(t.line_url)  l.push(a('ln',t.line_url,'LINE'));
-      if(t.twitter)   l.push(a('xx','https://x.com/'+String(t.twitter).replace(/^@/,''),'X'));
+      if(snsId(t.twitter,'x'))   l.push(a('xx','https://x.com/'+snsId(t.twitter,'x'),'X'));
       if(t.website_url) l.push(a('web',t.website_url,'公式サイト'));
       /* このページのURLをコピー。正規URL（短いURLがあればそれ）を渡すので、チラシ・LINE・Instagramにそのまま貼れる */
       l.push('<button type="button" class="cp" id="cd-copy-url"><i><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><span>URLをコピー</span></button>');
