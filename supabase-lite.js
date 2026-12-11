@@ -274,8 +274,9 @@
         async signUp({ email, password, options }) {
           const body = { email, password };
           if (options && options.data) body.data = options.data; // user_metadata（role等）
-          if (options && options.emailRedirectTo) body.gotrue_meta_security = {}, body.redirect_to = options.emailRedirectTo;
-          const result = await authRequest('/auth/v1/signup', body);
+          // 戻り先は本文ではなく URL の ?redirect_to= で渡す（GoTrue は本文の redirect_to を読まない）
+          const q = options && options.emailRedirectTo ? `?redirect_to=${encodeURIComponent(options.emailRedirectTo)}` : '';
+          const result = await authRequest('/auth/v1/signup' + q, body);
           const session = await normalizeSession(result.data);
           if (session) {
             writeSession(session);
@@ -297,12 +298,14 @@
           return { data: null, error: null };
         },
         async resetPasswordForEmail(email, options = {}) {
-          const body = { email };
-          if (options.redirectTo) body.redirect_to = options.redirectTo;
-          return authRequest('/auth/v1/recover', body);
+          // 戻り先は URL の ?redirect_to= で渡す。本文に入れると無視され Site URL に飛ぶ（2026-12-11 発覚：再設定リンクが localhost:3000 行き）
+          const q = options.redirectTo ? `?redirect_to=${encodeURIComponent(options.redirectTo)}` : '';
+          return authRequest('/auth/v1/recover' + q, { email });
         },
         async updateUser(values) {
-          const session = (await ensureFreshSession()) || await sessionFromUrlHash();
+          // メールのリンク（#access_token）で来たときは、その鍵を最優先する。
+          // 同じブラウザで別アカウントにログイン中だと、そちらのパスワードを変えてしまう（2026-12-11 発覚）
+          const session = (await sessionFromUrlHash()) || (await ensureFreshSession());
           if (!session?.access_token) return { data: null, error: { message: 'Not logged in' } };
           const response = await fetch(`${baseUrl}/auth/v1/user`, {
             method: 'PUT',
@@ -321,7 +324,9 @@
           return { data: { user: json }, error: null };
         },
         async getUser() {
-          const session = (await ensureFreshSession()) || await sessionFromUrlHash();
+          // メールのリンク（#access_token）で来たときは、その鍵を最優先する。
+          // 同じブラウザで別アカウントにログイン中だと、そちらのパスワードを変えてしまう（2026-12-11 発覚）
+          const session = (await sessionFromUrlHash()) || (await ensureFreshSession());
           if (!session?.access_token) return { data: { user: null }, error: null };
           const result = await getUserWithToken(session.access_token);
           const user = result.data?.user || result.data || null;

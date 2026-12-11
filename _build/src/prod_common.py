@@ -116,7 +116,7 @@ def prodpage(fname,title,desc,body,css='',js='',head='',supabase=False,noindex=F
       +'<link rel="stylesheet" href="site.css?v='+V+'">\n'
       +('<style>'+css+'</style>\n' if css else '')+head+GA+'</head>\n'
       +'<body'+(' class="'+bodyclass+'"' if bodyclass else '')+'>\n'+HEADER_HTML+'\n'+body+'\n'+FOOTER_HTML+'\n'
-      +('<script src="supabase-lite.js?v=20260731"></script>\n' if supabase else '')
+      +('<script src="supabase-lite.js?v=20261211b"></script>\n' if supabase else '')
       +''.join('<script src="%s"></script>\n'%s for s in scripts)
       +'<script src="shared.js?v='+SV+'"></script>\n'+js+'\n</body>\n</html>')
     open(D+fname,'w',encoding='utf-8').write(html)
