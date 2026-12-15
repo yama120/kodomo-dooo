@@ -1,4 +1,50 @@
 {
  "_": "短いURLの名前が未設定のクラブ（生成物・手で編集しない）。名前の付け方は AUTO-CLUB-SLUGS.md",
- "pending": []
+ "pending": [
+  {
+   "id": "c358f954-ccf7-4725-92b8-4ce460cb9a5d",
+   "name": "空手道永深会スポーツ少年団（船越教室）",
+   "pref": "静岡県",
+   "city": "浜松市中央区",
+   "sport": "空手",
+   "instagram": "",
+   "website_url": "http://karatedo-eishinkai.com/"
+  },
+  {
+   "id": "3c0aba40-1302-47de-9501-e107c775b158",
+   "name": "空手道永深会スポーツ少年団（蒲教室）",
+   "pref": "静岡県",
+   "city": "浜松市中央区",
+   "sport": "空手",
+   "instagram": "",
+   "website_url": "http://karatedo-eishinkai.com/"
+  },
+  {
+   "id": "3b456337-0d96-49ee-a41d-74a31cb46b4a",
+   "name": "空手道永深会スポーツ少年団（八幡教室）",
+   "pref": "静岡県",
+   "city": "浜松市",
+   "sport": "空手",
+   "instagram": "",
+   "website_url": "http://karatedo-eishinkai.com/"
+  },
+  {
+   "id": "0c777933-6fef-4582-85a7-cd1e0442ec7a",
+   "name": "空手道永深会スポーツ少年団（曳馬教室）",
+   "pref": "静岡県",
+   "city": "浜松市中央区",
+   "sport": "空手",
+   "instagram": "",
+   "website_url": "http://karatedo-eishinkai.com/"
+  },
+  {
+   "id": "13992b14-4352-4105-8da4-bd17499929d3",
+   "name": "空手道永深会スポーツ少年団（アイミティ浜松教室）",
+   "pref": "静岡県",
+   "city": "浜松市中央区",
+   "sport": "空手",
+   "instagram": "",
+   "website_url": "http://karatedo-eishinkai.com/"
+  }
+ ]
 }
